@@ -1,0 +1,83 @@
+syntax = "proto3";
+
+
+service RancidController {
+  rpc CreateGroup (CreateGroupRequest) returns (CreateGroupResponse) {}
+  rpc GetGroup (GetGroupRequest) returns (GetGroupResponse) {}
+  rpc DeleteGroup (DeleteGroupRequest) returns (DeleteGroupResponse) {}
+  rpc AddRouter (AddRouterRequest) returns (AddRouterResponse) {}
+  rpc DeleteRouter (DeleteRouterRequest) returns (DeleteRouterResponse) {}
+  rpc UpdateRouter (UpdateRouterRequest) returns (UpdateRouterResponse) {}
+}
+
+message CreateGroupRequest {
+  string name = 1;
+}
+
+message CreateGroupResponse {
+  string name = 1;
+  bool success = 2;
+  string error = 3;
+
+}
+
+message GetGroupRequest {
+  string name = 1;
+}
+
+message Router {
+  string name = 1;
+  string rancid_type = 2;
+  string state = 3;
+  string comment = 4;
+}
+
+message GetGroupResponse {
+  string name = 1;
+  repeated Router routers = 2;
+}
+
+message DeleteGroupRequest {
+  string name = 1;
+}
+
+message DeleteGroupResponse {
+  string name = 1;
+  bool success = 2;
+}
+
+message AddRouterRequest {
+  string group_name = 1;
+  Router router = 2;
+}
+
+message AddRouterResponse {
+  string group_name = 1;
+  bool success = 2;
+  Router router = 3;
+}
+
+message DeleteRouterRequest {
+  string name = 1;
+  string group_name = 2;
+}
+
+message DeleteRouterResponse {
+  string name = 1;
+  string group_name = 2;
+  bool success = 3;
+}
+
+message UpdateRouterRequest {
+  string group_name = 1;
+  Router router = 2;
+}
+
+message UpdateRouterResponse {
+  string group_name = 1;
+  Router router = 2;
+  bool success = 3;
+}
+
+
+  // rpc UpdateRouter (UpdateRouterRequest) returns (UpdateRouterResponse) {}
